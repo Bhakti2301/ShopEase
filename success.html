@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Payment Successful</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e7f6e7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+        }
+
+        .message {
+            background: #fff;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        a.download-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        a.download-btn:hover {
+            background-color: #218838;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="message">
+        <h2>🎉 Payment Successful!</h2>
+        <p>Thank you for your payment.</p>
+
+        <!-- Invoice download link -->
+        <a id="downloadLink" class="download-btn" href="#" download="invoice.pdf">Download Invoice</a>
+
+        <!-- OK Button -->
+        <button id="okBtn">OK</button>
+    </div>
+
+    <script>
+        // Get invoiceUrl from query params
+        const urlParams = new URLSearchParams(window.location.search);
+        const invoiceUrl = urlParams.get("invoiceUrl");
+
+        if (invoiceUrl) {
+            // Set the download link to the invoice URL
+            document.getElementById("downloadLink").href = invoiceUrl;
+        } else {
+            document.getElementById("downloadLink").style.display = "none";
+        }
+
+        // Redirect to index-after.php when OK button is clicked
+        document.getElementById("okBtn").addEventListener("click", () => {
+            window.location.href = "index-after.php";  // Ensure this URL is correct
+        });
+
+        // Send order data to store-order.php
+        fetch(`store-order.php?invoiceUrl=${encodeURIComponent(invoiceUrl)}&orderDetails=Sample%20Order&amount=499.99`)
+            .then(res => res.text())
+            .then(data => {
+                console.log("Order save status:", data); // Just for debugging
+            });
+
+    </script>
+</body>
+
+</html>
